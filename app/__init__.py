@@ -33,3 +33,12 @@ def create_app(test_config: dict | None = None) -> Flask:
         return {"db_backend": app.config.get("ACTIVE_DB_BACKEND", "sqlite")}
 
     return app
+
+
+def __getattr__(name: str):
+    """Lazily expose a WSGI `app` instance for hosts running `gunicorn app:app`."""
+    if name == "app":
+        instance = create_app()
+        globals()["app"] = instance
+        return instance
+    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
