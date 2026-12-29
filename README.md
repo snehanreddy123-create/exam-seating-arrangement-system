@@ -2,6 +2,11 @@
 
 A full-stack web application built with **Python (Flask)**, **MySQL**, **HTML**, **CSS**, and **JavaScript** that automates exam hall seat allocation based on seat availability and exam requirements, and generates printable hall-wise seating plans and student allocation reports.
 
+- **Live Demo:** https://exam-seating-arrangement-system-eqrn.onrender.com (demo login: `admin` / `admin123`)
+- **Public Student Seat Lookup:** https://exam-seating-arrangement-system-eqrn.onrender.com/lookup (try `CS23004`, `EC23012`, or `ME23007`)
+
+> Note: The live demo runs on Render's free tier, so the first request after inactivity may take ~30–60 seconds to wake up.
+
 ---
 
 ## Key Features
