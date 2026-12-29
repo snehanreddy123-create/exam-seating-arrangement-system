@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% block title %}Reports & Exports — Exam Seating Arrangement System{% endblock %}
+{% block page_title %}Reports & Exports{% endblock %}
+{% block page_subtitle %}Generate hall-wise seating PDFs, attendance sheets, and Excel/CSV allocation reports{% endblock %}
+
+{% block content %}
+<div class="card">
+  <div class="card-header">
+    <h2>Filter Criteria</h2>
+  </div>
+  <div class="filter-bar">
+    <div class="field" style="min-width:200px;">
+      <label for="rep-slot">Exam Date & Session</label>
+      <select class="select" id="rep-slot"><option value="">All Slots</option></select>
+    </div>
+    <div class="field" style="min-width:190px;">
+      <label for="rep-hall">Exam Hall</label>
+      <select class="select" id="rep-hall"><option value="">All Halls</option></select>
+    </div>
+    <div class="field" style="min-width:140px;">
+      <label for="rep-dept">Department</label>
+      <select class="select" id="rep-dept"><option value="">All Departments</option></select>
+    </div>
+    <div class="field" style="flex:1;min-width:180px;">
+      <label for="rep-q">Search Student</label>
+      <input class="input" id="rep-q" placeholder="Roll no or name..." />
+    </div>
+    <button class="btn btn-primary" id="apply-rep-btn">Apply Filter</button>
+  </div>
+
+  <div class="equal-col mt-12">
+    <div style="border:1px solid var(--border);border-radius:10px;padding:16px;background:var(--surface-alt);">
+      <h3 style="font-size:14.5px;margin-bottom:4px;">Hall-wise Printable Reports (PDF)</h3>
+      <p class="text-muted" style="font-size:12.5px;margin:0 0 12px;">One page per hall with visual seating grid or sign-in attendance sheet.</p>
+      <div class="btn-group">
+        <button class="btn btn-primary btn-sm" data-export="seating_plan" data-format="pdf">Seating Plan PDF</button>
+        <button class="btn btn-secondary btn-sm" data-export="attendance" data-format="pdf">Attendance Sheet PDF</button>
+      </div>
+    </div>
+
+    <div style="border:1px solid var(--border);border-radius:10px;padding:16px;background:var(--surface-alt);">
+      <h3 style="font-size:14.5px;margin-bottom:4px;">Student Allocation Master Report</h3>
+      <p class="text-muted" style="font-size:12.5px;margin:0 0 12px;">Export complete student-to-seat mapping with hall summary sheet.</p>
+      <div class="btn-group">
+        <button class="btn btn-success btn-sm" data-export="allocations" data-format="xlsx">Excel (.xlsx)</button>
+        <button class="btn btn-secondary btn-sm" data-export="allocations" data-format="csv">CSV (.csv)</button>
+        <button class="btn btn-secondary btn-sm" data-export="allocations" data-format="pdf">PDF Table</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-header">
+    <h2>Allocation Preview</h2>
+    <span class="text-muted" id="rep-count">0 records</span>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Date</th>
+          <th>Session</th>
+          <th>Hall</th>
+          <th>Seat</th>
+          <th>Roll No</th>
+          <th>Student Name</th>
+          <th>Dept / Sem</th>
+          <th>Exam</th>
+          <th>Special Need</th>
+        </tr>
+      </thead>
+      <tbody id="rep-tbody">
+        <tr><td colspan="9" class="empty-state">Loading allocations...</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/reports.js') }}"></script>
+{% endblock %}

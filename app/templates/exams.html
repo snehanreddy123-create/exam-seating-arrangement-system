@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+{% block title %}Exams — Exam Seating Arrangement System{% endblock %}
+{% block page_title %}Exams Schedule{% endblock %}
+{% block page_subtitle %}Schedule exams by date, session, department, semester, and seating rules{% endblock %}
+
+{% block topbar_actions %}
+<button class="btn btn-primary btn-sm" id="add-exam-btn">+ Schedule Exam</button>
+{% endblock %}
+
+{% block content %}
+<div class="card">
+  <div class="card-header">
+    <div>
+      <h2>Scheduled Exams</h2>
+      <div class="card-subtitle">Co-scheduled exams on the same date & session can be interleaved to prevent malpractice</div>
+    </div>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Code</th>
+          <th>Subject</th>
+          <th>Dept / Sem</th>
+          <th>Date & Session</th>
+          <th>Time</th>
+          <th>Rule</th>
+          <th>Students</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="exams-tbody">
+        <tr><td colspan="9" class="empty-state">Loading exams...</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Add / Edit Exam Modal -->
+<div class="modal-backdrop" id="exam-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 id="exam-modal-title">Schedule Exam</h3>
+      <button class="icon-close" onclick="closeModal('exam-modal')">&times;</button>
+    </div>
+    <form id="exam-form">
+      <div class="modal-body">
+        <input type="hidden" id="exam-id" />
+        <div class="form-grid">
+          <div class="field">
+            <label for="ex-code">Exam / Subject Code *</label>
+            <input class="input" id="ex-code" required placeholder="e.g., CS503" />
+          </div>
+          <div class="field">
+            <label for="ex-subject">Subject Name *</label>
+            <input class="input" id="ex-subject" required placeholder="e.g., Computer Networks" />
+          </div>
+          <div class="field">
+            <label for="ex-dept">Department *</label>
+            <input class="input" id="ex-dept" required placeholder="e.g., CSE" />
+          </div>
+          <div class="field">
+            <label for="ex-sem">Semester *</label>
+            <input class="input" id="ex-sem" type="number" min="1" max="12" value="5" required />
+          </div>
+          <div class="field">
+            <label for="ex-date">Exam Date *</label>
+            <input class="input" id="ex-date" type="date" required />
+          </div>
+          <div class="field">
+            <label for="ex-session">Session *</label>
+            <select class="select" id="ex-session">
+              <option value="FN">FN (Forenoon)</option>
+              <option value="AN">AN (Afternoon)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="ex-start">Start Time</label>
+            <input class="input" id="ex-start" type="time" value="09:30" />
+          </div>
+          <div class="field">
+            <label for="ex-end">End Time</label>
+            <input class="input" id="ex-end" type="time" value="12:30" />
+          </div>
+        </div>
+        <div class="field mt-12">
+          <label for="ex-mode">Preferred Seating Mode</label>
+          <select class="select" id="ex-mode">
+            <option value="interleave_exams">Interleave Exams (no same subject adjacent)</option>
+            <option value="alternate_seats">Alternate Seats (checkerboard buffer)</option>
+            <option value="dept_shuffle">Department / Section Shuffle</option>
+            <option value="standard">Standard Sequential</option>
+          </select>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" onclick="closeModal('exam-modal')">Cancel</button>
+        <button type="submit" class="btn btn-primary">Save Exam</button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/exams.js') }}"></script>
+{% endblock %}

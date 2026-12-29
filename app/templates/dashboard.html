@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — Exam Seating Arrangement System{% endblock %}
+{% block page_title %}Dashboard{% endblock %}
+{% block page_subtitle %}Live overview of halls, candidates, scheduled slots, and seat allocations{% endblock %}
+
+{% block topbar_actions %}
+<a href="{{ url_for('views.allocate') }}" class="btn btn-primary btn-sm">Run Auto-Allocation</a>
+{% endblock %}
+
+{% block content %}
+<div class="kpi-grid" id="kpi-grid">
+  <div class="kpi-card"><div class="kpi-label">Students</div><div class="kpi-value" id="kpi-students">-</div><div class="kpi-note" id="kpi-special">Loading...</div></div>
+  <div class="kpi-card"><div class="kpi-label">Active Halls</div><div class="kpi-value" id="kpi-halls">-</div><div class="kpi-note" id="kpi-halls-note">Loading...</div></div>
+  <div class="kpi-card"><div class="kpi-label">Effective Seats</div><div class="kpi-value" id="kpi-seats">-</div><div class="kpi-note" id="kpi-blocked">Loading...</div></div>
+  <div class="kpi-card"><div class="kpi-label">Scheduled Exams</div><div class="kpi-value" id="kpi-exams">-</div><div class="kpi-note" id="kpi-exams-note">Loading...</div></div>
+  <div class="kpi-card"><div class="kpi-label">Allocated Seats</div><div class="kpi-value" id="kpi-alloc">-</div><div class="kpi-note">Across all sessions</div></div>
+</div>
+
+<div class="two-col">
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <h2>Exam Slots Overview</h2>
+        <div class="card-subtitle">Click a slot to view seating plans or run auto-allocation</div>
+      </div>
+      <a href="{{ url_for('views.exams') }}" class="btn btn-secondary btn-sm">Manage Exams</a>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Date & Session</th>
+            <th>Time</th>
+            <th>Exams</th>
+            <th>Allocated</th>
+            <th>Status</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="slots-tbody">
+          <tr><td colspan="6" class="empty-state">Loading slots...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <h2>Hall Capacity Snapshot</h2>
+        <div class="card-subtitle">Effective seating & sample occupancy</div>
+      </div>
+      <a href="{{ url_for('views.halls') }}" class="btn btn-secondary btn-sm">Manage Halls</a>
+    </div>
+    <div id="hall-bars">Loading...</div>
+  </div>
+</div>
+
+<div class="two-col">
+  <div class="card">
+    <div class="card-header">
+      <h2>Recent Allocation Runs</h2>
+      <a href="{{ url_for('views.allocate') }}" class="btn btn-secondary btn-sm">History</a>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Slot</th>
+            <th>Mode</th>
+            <th>Allocated</th>
+            <th>Halls</th>
+            <th>Conflicts</th>
+          </tr>
+        </thead>
+        <tbody id="runs-tbody">
+          <tr><td colspan="5" class="empty-state">No allocation runs yet.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <h2>Department Distribution</h2>
+      <a href="{{ url_for('views.students') }}" class="btn btn-secondary btn-sm">Students</a>
+    </div>
+    <div id="dept-bars">Loading...</div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}

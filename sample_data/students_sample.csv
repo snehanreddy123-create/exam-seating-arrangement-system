@@ -1,0 +1,7 @@
+roll_no,full_name,department,semester,section,email,special_need
+IT23001,Arnav Mehta,IT,5,A,arnav.mehta@university.edu,none
+IT23002,Riya Kulkarni,IT,5,A,riya.kulkarni@university.edu,accessible_seat
+IT23003,Samarth Jain,IT,5,A,samarth.jain@university.edu,none
+CE23001,Kabir Rao,CE,5,A,kabir.rao@university.edu,extra_time
+CE23002,Nandini Iyer,CE,5,A,nandini.iyer@university.edu,none
+CE23003,Pranav Verma,CE,5,B,pranav.verma@university.edu,scribe

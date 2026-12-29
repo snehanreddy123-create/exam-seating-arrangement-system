@@ -1,0 +1,150 @@
+{% extends "base.html" %}
+{% block title %}Students — Exam Seating Arrangement System{% endblock %}
+{% block page_title %}Students{% endblock %}
+{% block page_subtitle %}Manage student rosters, special seating requirements, and bulk CSV imports{% endblock %}
+
+{% block topbar_actions %}
+<button class="btn btn-secondary btn-sm" onclick="openModal('import-modal')">Import CSV</button>
+<button class="btn btn-primary btn-sm" id="add-student-btn">+ Add Student</button>
+{% endblock %}
+
+{% block content %}
+<div class="card">
+  <div class="filter-bar">
+    <div class="field" style="flex:1;min-width:200px;">
+      <label for="filter-q">Search</label>
+      <input class="input" id="filter-q" placeholder="Roll number or student name..." />
+    </div>
+    <div class="field">
+      <label for="filter-dept">Department</label>
+      <select class="select" id="filter-dept"><option value="">All Departments</option></select>
+    </div>
+    <div class="field">
+      <label for="filter-sem">Semester</label>
+      <select class="select" id="filter-sem">
+        <option value="">All Semesters</option>
+        {% for s in range(1, 9) %}<option value="{{ s }}">Semester {{ s }}</option>{% endfor %}
+      </select>
+    </div>
+    <div class="field">
+      <label for="filter-need">Special Need</label>
+      <select class="select" id="filter-need">
+        <option value="">All</option>
+        <option value="accessible_seat">Accessible Seat</option>
+        <option value="scribe">Scribe</option>
+        <option value="extra_time">Extra Time</option>
+        <option value="none">None</option>
+      </select>
+    </div>
+    <button class="btn btn-secondary" id="apply-filters-btn">Filter</button>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Roll No</th>
+          <th>Full Name</th>
+          <th>Department</th>
+          <th>Sem / Sec</th>
+          <th>Email</th>
+          <th>Special Need</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="students-tbody">
+        <tr><td colspan="7" class="empty-state">Loading students...</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="text-muted mt-12" id="students-count" style="font-size:12.5px;"></div>
+</div>
+
+<!-- Add / Edit Student Modal -->
+<div class="modal-backdrop" id="student-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 id="student-modal-title">Add Student</h3>
+      <button class="icon-close" onclick="closeModal('student-modal')">&times;</button>
+    </div>
+    <form id="student-form">
+      <div class="modal-body">
+        <input type="hidden" id="student-id" />
+        <div class="form-grid">
+          <div class="field">
+            <label for="st-roll">Roll Number *</label>
+            <input class="input" id="st-roll" required placeholder="e.g., CS23029" />
+          </div>
+          <div class="field">
+            <label for="st-name">Full Name *</label>
+            <input class="input" id="st-name" required placeholder="Full name" />
+          </div>
+          <div class="field">
+            <label for="st-dept">Department *</label>
+            <input class="input" id="st-dept" required placeholder="e.g., CSE" />
+          </div>
+          <div class="field">
+            <label for="st-sem">Semester *</label>
+            <input class="input" id="st-sem" type="number" min="1" max="12" value="5" required />
+          </div>
+          <div class="field">
+            <label for="st-sec">Section</label>
+            <input class="input" id="st-sec" value="A" maxlength="5" />
+          </div>
+          <div class="field">
+            <label for="st-need">Special Need</label>
+            <select class="select" id="st-need">
+              <option value="none">None</option>
+              <option value="accessible_seat">Accessible Seat</option>
+              <option value="scribe">Scribe</option>
+              <option value="extra_time">Extra Time</option>
+            </select>
+          </div>
+        </div>
+        <div class="field mt-12">
+          <label for="st-email">Email</label>
+          <input class="input" id="st-email" type="email" placeholder="student@university.edu" />
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" onclick="closeModal('student-modal')">Cancel</button>
+        <button type="submit" class="btn btn-primary">Save Student</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- CSV Import Modal -->
+<div class="modal-backdrop" id="import-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>Bulk Import Students (CSV)</h3>
+      <button class="icon-close" onclick="closeModal('import-modal')">&times;</button>
+    </div>
+    <form id="import-form">
+      <div class="modal-body">
+        <div class="alert alert-info">
+          Required columns: <span class="mono">roll_no, full_name, department, semester</span>.<br />
+          Optional columns: <span class="mono">section, email, special_need</span>.
+          <div style="margin-top:6px;">
+            <a href="/api/students/template"><strong>Download Sample CSV Template &darr;</strong></a>
+          </div>
+        </div>
+        <div class="field">
+          <label for="csv-file">Choose CSV File</label>
+          <input class="input" id="csv-file" type="file" accept=".csv" required />
+        </div>
+        <div id="import-result" class="mt-12"></div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" onclick="closeModal('import-modal')">Close</button>
+        <button type="submit" class="btn btn-primary">Upload & Import</button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/students.js') }}"></script>
+{% endblock %}

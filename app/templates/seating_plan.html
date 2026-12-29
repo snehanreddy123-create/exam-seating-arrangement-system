@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}Seating Plans — Exam Seating Arrangement System{% endblock %}
+{% block page_title %}Hall-wise Seating Plans{% endblock %}
+{% block page_subtitle %}Interactive visual seat maps with manual drag/click swap and printable layouts{% endblock %}
+
+{% block topbar_actions %}
+<div class="btn-group no-print">
+  <button class="btn btn-secondary btn-sm" id="download-plan-pdf">Download PDF</button>
+  <button class="btn btn-primary btn-sm" onclick="window.print()">Print Layout</button>
+</div>
+{% endblock %}
+
+{% block content %}
+<div class="card no-print">
+  <div class="filter-bar mb-0">
+    <div class="field" style="min-width:220px;">
+      <label for="plan-slot">Exam Date & Session</label>
+      <select class="select" id="plan-slot"></select>
+    </div>
+    <div class="field" style="min-width:220px;">
+      <label for="plan-hall">Hall Filter</label>
+      <select class="select" id="plan-hall"><option value="">All Allocated Halls</option></select>
+    </div>
+    <button class="btn btn-primary" id="load-plan-btn">Load Seating Plan</button>
+  </div>
+  <div class="alert alert-info mt-12 mb-0" id="swap-hint">
+    <strong>Tip:</strong> Click any occupied seat to view candidate details or click <em>Swap / Move</em> to relocate or swap two seats within the same hall.
+  </div>
+</div>
+
+<div id="swap-banner" class="alert alert-warning no-print" style="display:none;align-items:center;justify-content:space-between;">
+  <span id="swap-banner-text"></span>
+  <button class="btn btn-secondary btn-sm" id="cancel-swap-btn">Cancel</button>
+</div>
+
+<div id="plans-container">
+  <div class="card empty-state">Select an exam slot to display hall-wise seating plans.</div>
+</div>
+
+<!-- Seat Detail Modal -->
+<div class="modal-backdrop" id="seat-detail-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 id="sd-title">Seat Details</h3>
+      <button class="icon-close" onclick="closeModal('seat-detail-modal')">&times;</button>
+    </div>
+    <div class="modal-body" id="sd-body"></div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" onclick="closeModal('seat-detail-modal')">Close</button>
+      <button class="btn btn-primary" id="start-swap-btn">Move / Swap Seat</button>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/seating_plan.js') }}"></script>
+{% endblock %}

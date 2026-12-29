@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block title %}Auto-Allocate — Exam Seating Arrangement System{% endblock %}
+{% block page_title %}Automated Seat Allocation{% endblock %}
+{% block page_subtitle %}Allocate students across halls based on seat availability, accessibility, and exam rules{% endblock %}
+
+{% block content %}
+<div class="two-col">
+  <div class="card">
+    <div class="card-header">
+      <h2>Configure Allocation Run</h2>
+    </div>
+    <form id="allocate-form">
+      <div class="field">
+        <label for="slot-select">Select Exam Date & Session *</label>
+        <select class="select" id="slot-select" required></select>
+      </div>
+
+      <div id="slot-exams-box" class="mt-16"></div>
+
+      <div class="field mt-16">
+        <label>Select Halls (leave all checked to auto-optimize across active halls)</label>
+        <div id="hall-checkboxes" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;margin-top:4px;"></div>
+      </div>
+
+      <div class="form-grid mt-16">
+        <div class="field">
+          <label for="alloc-mode">Seating Requirement / Mode</label>
+          <select class="select" id="alloc-mode">
+            <option value="interleave_exams">Interleave Exams (anti-cheating)</option>
+            <option value="alternate_seats">Alternate Seats (checkerboard buffer)</option>
+            <option value="dept_shuffle">Department & Section Shuffle</option>
+            <option value="standard">Standard Sequential</option>
+          </select>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:8px;margin-top:14px;">
+        <label class="checkbox-row">
+          <input type="checkbox" id="opt-accessible" checked />
+          <span>Prioritize accessible / ground-floor halls & reserved seats for special-need students</span>
+        </label>
+        <label class="checkbox-row">
+          <input type="checkbox" id="opt-replace" checked />
+          <span>Replace any existing allocations for the selected exams in this slot</span>
+        </label>
+      </div>
+
+      <div class="btn-group mt-16">
+        <button type="submit" class="btn btn-primary" id="run-alloc-btn">Run Automated Allocation</button>
+        <button type="button" class="btn btn-danger" id="clear-alloc-btn">Clear Slot Allocations</button>
+      </div>
+    </form>
+
+    <div id="alloc-result" class="mt-16"></div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <h2>Allocation History</h2>
+    </div>
+    <div id="runs-list">Loading history...</div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/allocate.js') }}"></script>
+{% endblock %}
